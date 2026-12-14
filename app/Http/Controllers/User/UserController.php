@@ -77,7 +77,7 @@ class UserController extends Controller
             $data['profile']=Auth::user()->profile;
         };
 
-        User::where('id',auth()->user()->id)->update($data);
+        User::where('id',Auth::user()->id)->update($data);
 
         Alert::success('Success Message','Edit profile successful');
 
@@ -93,9 +93,9 @@ class UserController extends Controller
     public function passwordProcess(Request $request){
         $this->checkPasswordValidate($request);
 
-        $getOldpassword = auth()->user()->password; //get current password
+        $getOldpassword = Auth::user()->password; //get current password
         if(Hash::check($request->oldPassword,$getOldpassword)){ //check condation current password and oldPassword(from form)
-            User::where('id',auth()->user()->id)->update([
+            User::where('id',Auth::user()->id)->update([
                 "password" => Hash::make($request->newPassword)
             ]);
             Alert::success('Success Message', 'Change password successful');

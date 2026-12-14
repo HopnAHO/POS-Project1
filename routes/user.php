@@ -3,7 +3,7 @@
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\RatingController;
-use App\Http\Controllers\user\ProductController;
+use App\Http\Controllers\User\ProductController;
 use App\Http\Controllers\User\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -26,7 +26,7 @@ Route::group(['prefix' => 'product'],function(){
     Route::get('cart/delete',[ProductController::class,'cartDelete'])->name('cart#Delete');
     Route::get('productApi',[ProductController::class,'productsApi'])->name('product#Api');
 
-    Route::get('temp/cart',[ProductController::class,'tempCart'])->name('temp#Cart');
+    Route::post('temp/cart',[ProductController::class,'tempCart'])->name('temp#Cart');
     Route::get('paymentPage',[ProductController::class,'paymentProcessPage'])->name('product#ProcessPage');
     Route::post('payment',[ProductController::class,'paymentProcess'])->name('product#Process');
     Route::get('orderPage',[ProductController::class,'orderPage'])->name('order#Page');

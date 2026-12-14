@@ -214,3 +214,35 @@
     </main>
     <!-- ======== main-wrapper end =========== -->
 @endsection()
+
+@section('scriptSource')
+
+
+    <script src="{{ asset('admin2/vendor/chart.js/Chart.min.js') }}"></script>
+@endsection
+
+@push('loadImgScript')
+    <script src="{{asset('admin/js/bootstrap.bundle.min.js')}}"></script>
+    <script src="{{asset('admin/js/Chart.min.js')}}"></script>
+    <script src="{{asset('admin/js/dynamic-pie-chart.js')}}"></script>
+    <script src="{{asset('admin/js/moment.min.js')}}"></script>
+    <script src="{{asset('admin/js/fullcalendar.js')}}"></script>
+    <script src="{{asset('admin/js/jvectormap.min.js')}}"></script>
+    <script src="{{asset('admin/js/world-merc.js')}}"></script>
+    <script src="{{asset('admin/js/polyfill.js')}}"></script>
+
+    <script>
+      // ====== calendar activation
+      document.addEventListener("DOMContentLoaded", function () {
+        var calendarMiniEl = document.getElementById("calendar-mini");
+        var calendarMini = new FullCalendar.Calendar(calendarMiniEl, {
+          initialView: "dayGridMonth",
+          headerToolbar: {
+            end: "today prev,next",
+          },
+        });
+        calendarMini.render();
+      });
+    </script>
+
+@endpush

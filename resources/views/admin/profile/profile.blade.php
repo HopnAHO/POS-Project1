@@ -1,6 +1,6 @@
 @extends('admin.layout.master2');
 @section('container2')
-    <div class="container">
+    <main class="main-wrapper">
 
         <!-- DataTales Example -->
         <div class="card shadow mb-4 col">
@@ -40,5 +40,5 @@
             </form>
         </div>
 
-    </div>
+    </main>
 @endsection

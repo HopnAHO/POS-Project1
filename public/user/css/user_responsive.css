@@ -1,0 +1,294 @@
+/* =====================================================================
+   user/css/responsive.css
+   Responsive overrides for the USER side (Fruitables / "A to Z online Shop")
+   Devices: phones, small phones, landscape phones, tablets, laptops,
+            desktops and very large monitors.
+
+   HOW TO USE (blade files are NOT modified by this file):
+   Add this ONE line in user/layouts/master.blade.php, AFTER custom.css:
+       <link rel="stylesheet" href="{{ asset('user/css/responsive.css') }}">
+
+   Bootstrap 5 breakpoints used:
+       <= 575.98   small phones / phones
+       <= 767.98   phones (large) / small tablets portrait
+       <= 991.98   tablets
+       <= 1199.98  small laptops  (navbar collapses here: navbar-expand-xl)
+       >= 1600     very large screens
+   ===================================================================== */
+
+/* ---------- 0. Global safety ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+    overflow-x: hidden;               /* no sideways scroll on any device */
+    word-wrap: break-word;
+    overflow-wrap: anywhere;          /* long Myanmar text / long order codes wrap */
+}
+
+img, svg, video { max-width: 100%; }
+img { height: auto; }
+
+/* product pictures keep their fixed inline height but never get squashed */
+.fruite-img img,
+.card > .fruite-img img,
+.fruite-item img { object-fit: cover; }
+
+table { max-width: 100%; }
+
+/* ---------- 1. Navbar (fixed-top) ---------- */
+.fixed-top .navbar { padding-left: .75rem; padding-right: .75rem; }
+
+.navbar-brand h1 { white-space: normal; line-height: 1.15; }
+
+/* the collapsed menu can be taller than a small screen: let it scroll */
+@media (max-width: 1199.98px) {
+    .fixed-top .navbar-collapse {
+        max-height: calc(100vh - 90px);
+        max-height: calc(100dvh - 90px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .fixed-top .navbar-collapse .navbar-nav { padding-top: .5rem; }
+    .fixed-top .navbar-collapse .nav-link { padding: .6rem 0; }
+    .fixed-top .navbar-collapse .d-flex.m-3 { margin: .75rem 0 1rem !important; align-items: center; }
+    .fixed-top .dropdown-menu { max-width: calc(100vw - 2rem); }
+}
+
+@media (max-width: 575.98px) {
+    .navbar-brand h1 { font-size: clamp(1.05rem, 5.2vw, 1.5rem); margin-bottom: 0; }
+    .navbar-toggler { padding: .35rem .6rem !important; }
+    .fixed-top .navbar-collapse .fa-2x,
+    .fixed-top .navbar-collapse .fas.fa-2x { font-size: 1.5em; }
+}
+
+/* ---------- 2. Page spacing ---------- */
+@media (max-width: 767.98px) {
+    .container-fluid.py-5 { padding-top: 2.25rem !important; padding-bottom: 2.25rem !important; }
+    .container-fluid.py-5 > .container.py-5 { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+    .container-fluid.py-5.mt-5 { margin-top: 3.5rem !important; }
+    /* payment page uses an inline margin-top:150px */
+    .container[style*="margin-top: 150px"] { margin-top: 105px !important; }
+    h1.display-6 { font-size: 1.5rem; }
+    h1 { font-size: clamp(1.4rem, 6vw, 2rem); }
+    h4 { font-size: 1.15rem; }
+    h5 { font-size: 1.05rem; }
+}
+
+@media (min-width: 1600px) {
+    .container { max-width: 1480px; }
+}
+
+/* ---------- 3. Grid: columns written as plain col-N (no breakpoint) ----------
+   The pages use col-4 / col-8 / col-5 ... on every screen size, which is too
+   narrow on phones and tablets. These rules stack them WITHOUT touching HTML. */
+
+/* 3a. tablets and below: the big two-column layouts */
+@media (max-width: 991.98px) {
+    .row > :is([class~="col-4"], [class~="col-5"], [class~="col-8"]) {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .row > :is([class~="col-4"], [class~="col-5"], [class~="col-8"])[class*="offset-"] {
+        margin-left: 0 !important;
+    }
+    /* empty spacer column in the cart page */
+    .row > [class~="col-8"]:empty { display: none !important; }
+}
+
+/* 3b. phones: stack every plain col-N except col-6 / col-12 */
+@media (max-width: 767.98px) {
+    .row > :is([class~="col-1"], [class~="col-2"], [class~="col-3"], [class~="col-7"],
+               [class~="col-9"], [class~="col-10"], [class~="col-11"]) {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    [class*="offset-"] { margin-left: 0 !important; }
+
+    /* keep short "label : value" pairs on one line (e.g. Role : user) */
+    .row > .col-2.h5 { flex: 0 0 auto !important; width: auto !important; max-width: none !important; }
+    .row > .col-2.h5 + .col { flex: 1 1 0 !important; width: auto !important; }
+
+    /* detail page header: "< Home" on the left, eye counter on the right */
+    .row:has(> .col-1[class*="offset-9"]) { flex-wrap: nowrap; align-items: center; justify-content: space-between; }
+    .row:has(> .col-1[class*="offset-9"]) > .col-2,
+    .row:has(> .col-1[class*="offset-9"]) > .col-1 { flex: 0 0 auto !important; width: auto !important; max-width: none !important; }
+
+    /* profile / edit-profile picture: not full-screen wide */
+    .row > [class~="col-3"] > img,
+    .row > [class~="col-3"] > .img-profile {
+        display: block; max-width: 220px; width: 100%; margin: 0 auto 1rem;
+    }
+}
+
+/* 3c. small phones: sibling .col inputs (name / phone / address) stack too */
+@media (max-width: 575.98px) {
+    form .row > .col,
+    .card-body .row > .col:not(.h5) {
+        flex: 0 0 100%; width: 100%; max-width: 100%;
+    }
+    form .row > .col,
+    form .row > [class*="col-"] { margin-bottom: .6rem; }
+    form .row.mt-4 { margin-top: .5rem !important; }
+}
+
+/* ---------- 4. Shop list page ---------- */
+.fruite-item { height: 100%; }
+.fruite-item .fruite-img { overflow: hidden; }
+
+@media (max-width: 991.98px) {
+    /* sort / search / filter blocks get some breathing room when stacked */
+    .fruite .tab-pane .row.g-4 { --bs-gutter-y: 1rem; }
+    .fruite form select,
+    .fruite form input[type="text"] { max-width: 100%; }
+}
+
+@media (max-width: 767.98px) {
+    .fruite .nav-pills .nav-link span,
+    .fruite .nav-item a span { width: auto !important; }       /* inline width:130px */
+    .fruite form select.w-75 { width: calc(100% - 3.25rem) !important; }
+    .fruite .row > .col-6.nav,
+    .fruite .row > .col-6.dropdown { padding-left: .5rem; padding-right: .5rem; }
+    .fruite-item .d-flex.justify-content-between { flex-wrap: wrap; gap: .5rem; }
+    .fruite-item .btn { white-space: normal; }
+    .fruite-item h4 { font-size: 1.1rem; }
+    /* search bar (text + button written with col-7 / col-3 inside a form) */
+    .fruite form input.col-7 { width: 65% !important; }
+    .fruite form input.col-3 { width: 30% !important; }
+}
+
+@media (max-width: 575.98px) {
+    /* one product per row, comfortable height */
+    .fruite-img img { height: 210px !important; }
+}
+
+/* ---------- 5. Product detail page ---------- */
+@media (max-width: 991.98px) {
+    .container-fluid .container > .row > .col-lg-8 .m-3 { margin: .5rem 0 !important; }
+}
+
+/* "Relative products" cards use inline width:18rem; height:28rem  */
+.card[style*="18rem"] {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 26rem;
+}
+.card[style*="18rem"] .fruite-img img { height: 200px !important; }
+
+/* tablet: 2 per row  /  phone: 1 per row  /  desktop: keeps col-3 (4 per row) */
+@media (max-width: 991.98px) {
+    .row > [class~="col-3"]:has(> .card) {
+        flex: 0 0 50% !important; width: 50% !important; max-width: 50% !important;
+        margin-bottom: 1rem;
+    }
+}
+@media (max-width: 575.98px) {
+    .row > [class~="col-3"]:has(> .card) {
+        flex: 0 0 100% !important; width: 100% !important; max-width: 100% !important;
+    }
+    .card[style*="18rem"] { min-height: 0; }
+}
+
+/* quantity box, buttons, tabs */
+.input-group.quantity { flex-wrap: nowrap; }
+@media (max-width: 575.98px) {
+    form .btn.rounded-pill { width: 100%; margin-bottom: .75rem !important; }
+    .nav-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+    .nav-tabs .nav-link { flex: 0 0 auto; }
+    /* comment list: avatar + text stay side by side but avatar shrinks */
+    .tab-pane .d-flex > img[style*="100px"] { width: 64px !important; height: 64px !important; object-fit: cover; flex: 0 0 64px; margin-right: .75rem; }
+    .tab-pane .d-flex > div { min-width: 0; }
+    textarea.form-control { font-size: 16px; }
+}
+
+/* ---------- 6. Cart / order tables ---------- */
+.table-responsive { -webkit-overflow-scrolling: touch; }
+
+@media (max-width: 767.98px) {
+    .table-responsive > .table { min-width: 640px; }
+    .table-responsive > .table th,
+    .table-responsive > .table td { white-space: nowrap; }
+    .table-responsive img.rounded-circle { width: 56px !important; height: 56px !important; margin-right: .5rem !important; }
+}
+
+/* Cart total box */
+@media (max-width: 767.98px) {
+    #btn-checkout { width: calc(100% - 3rem); margin-left: 1.5rem !important; margin-right: 1.5rem; }
+    .bg-light.rounded h1.display-6 { font-size: 1.6rem; }
+}
+
+/* ---------- 7. Forms (payment, contact, profile, password) ---------- */
+.form-control, .form-select { max-width: 100%; }
+
+@media (max-width: 767.98px) {
+    input.form-control, select.form-select, select.form-control, textarea.form-control,
+    .fruite input[type="text"], .fruite select { font-size: 16px; }        /* stops iOS zoom-on-focus */
+    .btn { white-space: normal; }
+    input[type="submit"].btn, button[type="submit"].form-control { min-height: 44px; }
+    .card .card-body { padding: 1rem; }
+    /* Update / Save buttons that were pushed right with offset-10 */
+    input[type="submit"][class*="offset-"] { display: block; width: 100%; margin-left: 0 !important; }
+}
+
+/* payment page: stacked "Payment methods" card should not look cramped */
+@media (max-width: 991.98px) {
+    .card.shadow-sm > .card-body > .row > .col-5 { margin-bottom: 1.25rem; }
+}
+
+/* profile page */
+@media (max-width: 767.98px) {
+    .fruite .card-body .h5 { font-size: 1.05rem; word-break: break-word; }
+    .fruite .card-body .btn { margin-right: .35rem; }
+}
+
+/* ---------- 8. Pagination (Laravel links()) ---------- */
+.pagination { flex-wrap: wrap; justify-content: center; gap: .15rem; }
+nav[role="navigation"] svg { width: 1.1rem; height: 1.1rem; }   /* tailwind-style arrows */
+@media (max-width: 575.98px) {
+    .pagination .page-link { padding: .35rem .6rem; font-size: .9rem; }
+}
+
+/* ---------- 9. Footer ---------- */
+@media (max-width: 991.98px) {
+    .footer .d-flex.justify-content-end { justify-content: flex-start !important; }
+    .footer .col-lg-3, .footer .col-lg-6 { margin-bottom: .5rem; }
+}
+@media (max-width: 575.98px) {
+    /* newsletter input + absolutely positioned button overlap on phones */
+    .footer .position-relative > .btn.position-absolute {
+        position: static !important; width: 100%; margin-top: .6rem;
+    }
+    .footer .position-relative > input.form-control { padding-top: .8rem !important; padding-bottom: .8rem !important; }
+    .footer h4 { font-size: 1.1rem; }
+    .copyright .col-md-6 { font-size: .9rem; }
+}
+
+/* ---------- 10. Floating button, modals, alerts ---------- */
+.back-to-top { right: 14px; bottom: 14px; z-index: 1030; }
+@media (max-width: 575.98px) {
+    .back-to-top { width: 42px; height: 42px; padding: 0; line-height: 38px; }
+    .modal-dialog { margin: .75rem; }
+    .modal-dialog-centered { min-height: calc(100% - 1.5rem); }
+    .rating-css .star-icon label { font-size: 2rem; }
+}
+.swal2-popup { max-width: 94vw; }
+@media (max-width: 575.98px) { .swal2-popup { font-size: .9rem; } }
+
+/* ---------- 11. Landscape phones (short screens) ---------- */
+@media (max-height: 480px) and (orientation: landscape) {
+    .fixed-top .navbar-collapse { max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); }
+    .container-fluid.py-5 { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+    .container-fluid.py-5.mt-5 { margin-top: 4.5rem !important; }
+    .modal-dialog-scrollable .modal-body { max-height: 60vh; }
+}
+
+/* ---------- 12. Touch devices & accessibility ---------- */
+@media (hover: none) and (pointer: coarse) {
+    .btn, .nav-link, .dropdown-item, .page-link { min-height: 40px; }
+    .btn-sm { min-height: 34px; }
+    .fruite-item:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

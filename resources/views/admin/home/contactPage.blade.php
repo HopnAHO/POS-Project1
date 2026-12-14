@@ -1,6 +1,6 @@
 @extends('admin.layout.master2')
 @section('container2')
-    <div class="container">
+    <main class="main-wrapper">
         <h1>Contact</h1>
         <div class="row mb-3">
             <div class="col-5 offset-6">

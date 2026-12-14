@@ -19,10 +19,8 @@
                     <div class="row g-4">
                         <div class="col-lg-6">
                             <div class=" ">
-                                <a href="#">
-                                    <img src="{{ asset('product/' . $product->photo) }}" class="img-fluid rounded"
-                                        alt="Image">
-                                </a>
+                                <img src="{{ asset('product/' . $product->photo) }}" class="img-fluid rounded"
+                                    alt="Image">
                             </div>
                         </div>
                         <div class="col-lg-6">
@@ -108,13 +106,13 @@
                                                             @endif
                                                                 @if ($UserRating > 0)
                                                                     @for ($i = 1 ; $i <= $UserRating ; $i++)
-                                                                    <input type="radio" name="rating" value="{{$i}}" id="rating{{$i}}" checked >
-                                                                    <label for="rating{{$i}}" class="fa fa-star"></label>
-                                                                @endfor
-                                                                @for($j = $UserRating +1 ; $j <=5 ; $j++)
-                                                                    <input type="radio" name="rating" value="{{$j}}" id="rating{{$j}}" >
-                                                                    <label for="rating{{$j}}" class="fa fa-star"></label>
-                                                                @endfor
+                                                                        <input type="radio" name="rating" value="{{$i}}" id="rating{{$i}}" checked >
+                                                                        <label for="rating{{$i}}" class="fa fa-star"></label>
+                                                                    @endfor
+                                                                    @for($j = $UserRating +1 ; $j <=5 ; $j++)
+                                                                        <input type="radio" name="rating" value="{{$j}}" id="rating{{$j}}" >
+                                                                        <label for="rating{{$j}}" class="fa fa-star"></label>
+                                                                    @endfor
                                                             @endif
                                                         </div>
                                                     </div>

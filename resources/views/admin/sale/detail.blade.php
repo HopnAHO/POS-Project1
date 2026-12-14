@@ -1,6 +1,6 @@
 @extends('admin.layout.master2')
 @section('container2')
-    <div class="container">
+    <main class="main-wrapper">
         <h2 class="mb-4"><b>Order Code - <i>{{$totalAmt->order_code}}</i></b></h2>
         <h4 class="mb-3"> <b>Customer Name - <i>{{$totalAmt->name}} </i></b> </h4>
         <h4><b>Total Amount - {{$totalAmt->total_amt}} </b></h4> <span class="text-danger mb-3">(Contain Delivary Charges)</span>
@@ -32,5 +32,5 @@
             </div>
 
         </div>
-    </div>
+    </main>
 @endsection

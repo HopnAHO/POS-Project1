@@ -11279,3 +11279,270 @@ footer.sticky-footer .copyright {
 body.sidebar-toggled footer.sticky-footer {
   width: 100%;
 }
+
+/* =====================================================================
+   RESPONSIVE FIXES (added) - sidebar logo / nav / promo box, all sizes
+   Selectors cover the stock classes (.sidebar-brand, .nav-item, .sidebar-card)
+   AND custom names (.sidebar-logo, .sidebar-nav, .promo-box) in case your
+   Blade layout uses them.
+   ===================================================================== */
+
+/* Shared: never let sidebar content overflow its column */
+.sidebar .sidebar-brand,
+.sidebar .sidebar-logo,
+.sidebar .sidebar-card,
+.sidebar .promo-box {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.sidebar .sidebar-card img,
+.sidebar .promo-box img {
+  max-width: 100%;
+  height: auto;
+}
+
+.sidebar .sidebar-card .btn,
+.sidebar .promo-box .btn {
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* ---------- Tablet / small desktop: 768px - 1199.98px ---------- */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .sidebar {
+    width: 12.5rem !important;
+  }
+  .sidebar.toggled {
+    width: 6.5rem !important;
+  }
+
+  /* nav links follow the sidebar width instead of a fixed 14rem */
+  .sidebar .nav-item .nav-link,
+  .sidebar .sidebar-nav .nav-link {
+    width: 100%;
+    padding: 0.85rem 1rem;
+  }
+  .sidebar.toggled .nav-item .nav-link,
+  .sidebar.toggled .sidebar-nav .nav-link {
+    width: 6.5rem;
+  }
+
+  /* logo */
+  .sidebar .sidebar-brand,
+  .sidebar .sidebar-logo {
+    padding: 1.5rem 0.75rem;
+    font-size: 0.9rem;
+    overflow: hidden;
+  }
+  .sidebar .sidebar-brand .sidebar-brand-text,
+  .sidebar .sidebar-logo .sidebar-brand-text {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    vertical-align: middle;
+  }
+
+  /* promo box */
+  .sidebar .sidebar-card,
+  .sidebar .promo-box {
+    margin-left: 0.75rem;
+    margin-right: 0.75rem;
+    padding: 0.75rem;
+  }
+  .sidebar .sidebar-card p,
+  .sidebar .promo-box p {
+    font-size: 0.7rem;
+    text-align: center;
+  }
+  .sidebar.toggled .sidebar-card,
+  .sidebar.toggled .promo-box {
+    display: none;
+  }
+}
+
+/* ---------- Mobile: below 768px (icon-only sidebar) ---------- */
+@media (max-width: 767.98px) {
+  .sidebar {
+    width: 5.5rem;
+  }
+  .sidebar.toggled {
+    width: 0 !important;
+    overflow: hidden;
+  }
+
+  /* logo: icon only, centered, no clipping */
+  .sidebar .sidebar-brand,
+  .sidebar .sidebar-logo {
+    height: 4.375rem;
+    padding: 1rem 0.25rem;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .sidebar .sidebar-brand .sidebar-brand-icon i,
+  .sidebar .sidebar-logo .sidebar-brand-icon i {
+    font-size: 1.6rem;
+  }
+  .sidebar .sidebar-brand .sidebar-brand-text,
+  .sidebar .sidebar-logo .sidebar-brand-text {
+    display: none;
+  }
+
+  /* nav: icon above a small label, fits 5.5rem */
+  .sidebar .nav-item .nav-link,
+  .sidebar .sidebar-nav .nav-link {
+    width: 5.5rem;
+    padding: 0.7rem 0.25rem;
+  }
+  .sidebar .nav-item .nav-link i,
+  .sidebar .sidebar-nav .nav-link i {
+    font-size: 1rem;
+  }
+  .sidebar .nav-item .nav-link span,
+  .sidebar .sidebar-nav .nav-link span {
+    font-size: 0.6rem;
+    display: block;
+    word-break: break-word;
+  }
+  .sidebar .sidebar-heading {
+    padding: 0 0.25rem;
+    font-size: 0.55rem;
+    word-break: break-word;
+  }
+  .sidebar hr.sidebar-divider {
+    margin: 0 0.5rem 0.75rem;
+  }
+  .sidebar .nav-item .collapse {
+    left: calc(5.5rem + 0.25rem);
+  }
+
+  /* promo box: compact version (illustration + button only) */
+  .sidebar .sidebar-card,
+  .sidebar .promo-box {
+    margin: 0 0.4rem 1rem;
+    padding: 0.5rem 0.25rem;
+  }
+  .sidebar .sidebar-card .sidebar-card-illustration {
+    height: 2rem;
+  }
+  .sidebar .sidebar-card .sidebar-card-title,
+  .sidebar .sidebar-card p,
+  .sidebar .promo-box .promo-title,
+  .sidebar .promo-box p {
+    display: none;
+  }
+  .sidebar .sidebar-card .btn,
+  .sidebar .promo-box .btn {
+    font-size: 0.6rem;
+    padding: 0.25rem 0.3rem;
+    width: 100%;
+  }
+
+  /* topbar / content must not force horizontal scroll */
+  #content-wrapper {
+    min-width: 0;
+  }
+  .topbar .navbar-search {
+    width: auto;
+    max-width: 100%;
+  }
+  .topbar .topbar-divider {
+    margin: auto 0.5rem;
+  }
+}
+
+/* ---------- Small phones: below 576px ---------- */
+@media (max-width: 575.98px) {
+  .sidebar {
+    width: 4.75rem;
+  }
+  .sidebar .nav-item .nav-link,
+  .sidebar .sidebar-nav .nav-link {
+    width: 4.75rem;
+  }
+  .sidebar .nav-item .collapse {
+    left: calc(4.75rem + 0.25rem);
+  }
+  .sidebar .nav-item .collapse .collapse-inner {
+    min-width: 8.5rem;
+  }
+  .sidebar .sidebar-card,
+  .sidebar .promo-box {
+    margin: 0 0.3rem 0.75rem;
+  }
+}
+
+/* ===== Responsive fix: sidebar-nav-wrapper / navbar-logo / sidebar-nav / promo-box ===== */
+        /* >= 1200px : untouched (original template behaviour) */
+        @media (max-width: 1199.98px) {
+            .sidebar-nav-wrapper {
+                position: fixed !important;
+                top: 0;
+                bottom: 0;
+                left: 0 !important;
+                height: 100%;
+                width: 260px;
+                max-width: 85vw;
+                overflow-x: hidden;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 1.5rem;
+                background: #fff;
+                z-index: 1050;
+                transform: translateX(-100%) !important;
+                transition: transform .3s ease;
+            }
+            .sidebar-nav-wrapper.active {
+                transform: translateX(0) !important;
+                box-shadow: 0 0 2rem rgba(0, 0, 0, .25);
+            }
+            .sidebar-nav-wrapper .navbar-logo {
+                padding: 1.25rem 1.5rem;
+                text-align: center;
+            }
+            .sidebar-nav-wrapper .sidebar-nav {
+                width: 100%;
+            }
+            .sidebar-nav-wrapper .sidebar-nav ul {
+                padding-left: 0;
+                margin: 0;
+            }
+            .sidebar-nav-wrapper .sidebar-nav a {
+                white-space: normal;
+            }
+            .sidebar-nav-wrapper .promo-box {
+                position: static !important;
+                width: auto;
+                margin: 1.5rem 1rem 0;
+                padding: 1rem;
+                text-align: center;
+            }
+            .sidebar-nav-wrapper .promo-box img {
+                max-width: 100%;
+                height: auto;
+            }
+            .sidebar-nav-wrapper .promo-box .main-btn {
+                display: block;
+                width: 100%;
+                white-space: normal;
+            }
+            .overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, .5);
+                z-index: 1040;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .3s ease;
+            }
+            .overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+            body.sidebar-open {
+                overflow: hidden;
+            }
+        }

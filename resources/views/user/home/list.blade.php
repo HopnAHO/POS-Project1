@@ -17,8 +17,7 @@
                                                 <div class=" col-12 nav-item">
                                                     <a class="d-flex py-2 bg-light rounded-2 active"
                                                         href="{{ route('userHome', ['id' => 'allpro']) }}">
-                                                        <span class="text-dark" style="width: 130px;">All
-                                                            Products</span>
+                                                        <span class=" mx-auto">All Products</span>
                                                     </a>
                                                 </div>
                                                 <div

@@ -128,7 +128,7 @@ class ProductController extends Controller
         foreach($request->all() as $item){
             array_push($cartArray,[
                 'users_id' => $item['user_id'],
-                'procucts_id' => $item['product_id'],
+                'products_id' => $item['product_id'],
                 'status' => 0,
                 'order_code' => $item['code'],
                 'count' => $item['qty'],
@@ -186,7 +186,7 @@ class ProductController extends Controller
         //order process and order confirm situation
         foreach($productOrder as $item){
             order::create([
-                'products_id' => $item['procucts_id'],
+                'products_id' => $item['products_id'],
                 'users_id' => $item['users_id'],
                 'status' => $item['status'],
                 'order_code' => $item['order_code'],
@@ -194,7 +194,7 @@ class ProductController extends Controller
             ]);
 
             //delete data from cart after order confirm
-            cart::where('users_id',$item['users_id'])->where('products_id',$item['procucts_id'])->delete();
+            cart::where('users_id',$item['users_id'])->where('products_id',$item['products_id'])->delete();
         }
 
         // Alert::success('Success Title', 'Now, your order is processing');

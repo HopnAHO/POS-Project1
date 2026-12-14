@@ -1,6 +1,6 @@
 @extends('admin.layout.master2');
 @section('container2')
-    <div class="container">
+    <main class="main-wrapper">
         <div class="card">
             <div class="card-body">
                 <form action="{{ route('add#Product') }}" method="post" enctype="multipart/form-data">
@@ -107,5 +107,18 @@
                     List</a>
             </div>
         </div>
-    </div>
+    </main>
 @endsection
+
+@push('loadImgScript')
+    <script>
+        function loadfile(event){
+            var reader = new FileReader();
+            reader.onload = function(){
+                var output = document.getElementById('output');
+                output.src = reader.result;
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    </script>
+@endpush

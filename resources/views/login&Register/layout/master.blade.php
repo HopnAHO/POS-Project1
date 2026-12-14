@@ -20,7 +20,7 @@
         rel="stylesheet">
 
     <!-- Custom styles for this template-->
-    <link href="{{asset('auth/css/sb-admin-2.min.css')}}" rel="stylesheet">
+    <link href="{{asset('auth1/css/sb-admin-2.min.css')}}" rel="stylesheet">
 
 </head>
 
@@ -29,24 +29,17 @@
     @yield('Content')
 
     <!-- Bootstrap core JavaScript-->
-    <script src="{{asset('auth/admin/vendor/jquery/jquery.min.js')}}"></script>
+    <script src="{{asset('auth1/vendor/jquery/jquery.min.js')}}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
         integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="{{asset('auth/admin/vendor/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
+    <script src="{{asset('auth1/vendor/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
 
     <!-- Core plugin JavaScript-->
-    <script src="{{asset('auth/admin/vendor/jquery-easing/jquery.easing.min.js')}}"></script>
+    <script src="{{asset('auth1/vendor/jquery-easing/jquery.easing.min.js')}}"></script>
 
     <!-- Custom scripts for all pages-->
-    <script src="{{asset('auth/admin/js/sb-admin-2.min.js')}}"></script>
-
-
-    <script src="{{asset('auth/admin/vendor/chart.js/Chart.min.js')}}"></script>
-
-    <!-- Page level custom scripts -->
-    <script src="{{asset('auth/admin/js/demo/chart-area-demo.js')}}"></script>
-    <script src="{{asset('auth/admin/js/demo/chart-pie-demo.js')}}"></script>
+    <script src="{{asset('auth1/js/sb-admin-2.min.js')}}"></script>
 
 
 </body>

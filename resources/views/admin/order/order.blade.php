@@ -1,6 +1,6 @@
 @extends('admin.layout.master2');
 @section('container2')
-    <div class="container">
+    <main class="main-wrapper">
         <h3 class="fw-bold" >Customer Orders</h3>
         <div class="row mb-3">
             <div class="col-9">
@@ -59,7 +59,7 @@
             @endforeach
 
         </table>
-    </div>
+    </main>
 @endsection
 
 @section('scriptSource')

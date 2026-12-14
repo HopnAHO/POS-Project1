@@ -1,0 +1,130 @@
+/* =====================================================================
+   admin/css/responsive.css   (v2 - admin only)
+   Applies to every admin page EXCEPT the dashboard/home page, which is
+   left exactly as it was (it already looks fine).
+
+   Add AFTER admin/css/main.css in admin/layout/master2.blade.php:
+       <link rel="stylesheet" href="{{ asset('admin/css/responsive.css') }}">
+
+   Breakpoints: <=575 phone | <=767 large phone | <=991 tablet | <=1199 small laptop
+   ===================================================================== */
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-x: hidden; overflow-wrap: break-word; }
+
+/* sidebar: never wider than the screen, scrolls if the menu is long */
+@media (max-width: 1199.98px) {
+    .sidebar-nav-wrapper { max-width: 86vw; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    body.sidebar-open { overflow: hidden; }
+}
+
+/* ---------- 1. Smaller fonts (all screen sizes) ---------- */
+.main-wrapper:not(:has(> section.section)) { font-size: .875rem; }
+.main-wrapper:not(:has(> section.section)) h1 { font-size: 1.6rem; }
+.main-wrapper:not(:has(> section.section)) h2 { font-size: 1.4rem; }
+.main-wrapper:not(:has(> section.section)) h3, .main-wrapper:not(:has(> section.section)) .h3 { font-size: 1.3rem; }
+.main-wrapper:not(:has(> section.section)) h4 { font-size: 1.1rem; }
+.main-wrapper:not(:has(> section.section)) h5 { font-size: 1rem; }
+.main-wrapper:not(:has(> section.section)) h6 { font-size: .9rem; }
+.main-wrapper:not(:has(> section.section)) .card-header h3 { font-size: 1.05rem; margin: 0; }
+.main-wrapper:not(:has(> section.section)) .card-header, .main-wrapper:not(:has(> section.section)) .card-body { padding: .85rem 1rem; }
+.main-wrapper:not(:has(> section.section)) label, .main-wrapper:not(:has(> section.section)) .form-label { font-size: .85rem; margin-bottom: .25rem; }
+.main-wrapper:not(:has(> section.section)) .form-control, .main-wrapper:not(:has(> section.section)) .form-select, .main-wrapper:not(:has(> section.section)) select, .main-wrapper:not(:has(> section.section)) textarea { font-size: .875rem; padding: .4rem .65rem; }
+.main-wrapper:not(:has(> section.section)) .btn { font-size: .8125rem; padding: .38rem .8rem; }
+.main-wrapper:not(:has(> section.section)) .btn-sm { font-size: .75rem; padding: .25rem .5rem; }
+.main-wrapper:not(:has(> section.section)) small, .main-wrapper:not(:has(> section.section)) .small { font-size: .78rem; }
+.main-wrapper:not(:has(> section.section)) .h5 { font-size: .95rem; }
+.main-wrapper:not(:has(> section.section)) .fs-5 { font-size: .95rem !important; }
+.main-wrapper:not(:has(> section.section)) .badge { font-size: .7rem; }
+
+/* ---------- 2. Page padding ---------- */
+.main-wrapper:not(:has(> section.section)) { padding-left: 20px; padding-right: 20px; padding-top: 12px; padding-bottom: 2.5rem; }
+.main-wrapper:not(:has(> section.section)) > .row.ps-5, .main-wrapper:not(:has(> section.section)) .row.ps-5 { padding-left: 0 !important; }
+
+/* ---------- 3. Tables ---------- */
+.main-wrapper:not(:has(> section.section)) table.table {
+    width: 100%;
+    font-size: .8125rem;
+    margin-bottom: 1rem;
+}
+.main-wrapper:not(:has(> section.section)) table.table th,
+.main-wrapper:not(:has(> section.section)) table.table td { padding: .5rem .6rem; vertical-align: middle; }
+.main-wrapper:not(:has(> section.section)) table.table th { white-space: nowrap; font-weight: 600; }
+.main-wrapper:not(:has(> section.section)) table.table th.ps-5, .main-wrapper:not(:has(> section.section)) table.table td.ps-5,
+.main-wrapper:not(:has(> section.section)) table.table th.ps-4, .main-wrapper:not(:has(> section.section)) table.table td.ps-4,
+.main-wrapper:not(:has(> section.section)) table.table th.ps-3, .main-wrapper:not(:has(> section.section)) table.table td.ps-3 { padding-left: .75rem !important; }
+.main-wrapper:not(:has(> section.section)) table.table td img { max-width: 72px; height: auto; }
+.main-wrapper:not(:has(> section.section)) table.table td img.w-75 { width: 72px !important; }
+.main-wrapper:not(:has(> section.section)) table.table td > img[width="15%"] { width: 56px !important; }
+.main-wrapper:not(:has(> section.section)) table.table td .btn { padding: .25rem .5rem; font-size: .75rem; }
+.main-wrapper:not(:has(> section.section)) table.table td:last-child { white-space: nowrap; }
+.main-wrapper:not(:has(> section.section)) table.table .changeStatus { min-width: 130px; font-size: .8rem; padding: .25rem .4rem; }
+.main-wrapper:not(:has(> section.section)) table.table td .badge { font-size: .62rem; }
+
+/* tables with 4+ columns keep a readable width and scroll sideways
+   (the page area itself scrolls, so the table is never squashed) */
+@media (max-width: 1199.98px) {
+    .main-wrapper:not(:has(> section.section)) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .main-wrapper:not(:has(> section.section)) table.table:has(thead th:nth-child(4)) { min-width: 640px; }
+    .main-wrapper:not(:has(> section.section)) table.table:has(thead th:nth-child(6)) { min-width: 760px; }
+}
+
+/* ---------- 4. Grid: plain col-N / offset-N (no breakpoints in the pages) ---------- */
+@media (max-width: 991.98px) {
+    .main-wrapper:not(:has(> section.section)) .row > :is([class~="col-1"], [class~="col-2"], [class~="col-3"], [class~="col-4"],
+                  [class~="col-5"], [class~="col-7"], [class~="col-8"], [class~="col-9"],
+                  [class~="col-10"], [class~="col-11"]) {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .main-wrapper:not(:has(> section.section)) [class*="offset-"] { margin-left: 0 !important; }
+    .main-wrapper:not(:has(> section.section)) .ms-5 { margin-left: 0 !important; }
+
+    /* <div class="card col-5 shadow-sm m-4 col"> */
+    .main-wrapper:not(:has(> section.section)) .row > .card[class*="col-"] { margin: 0 0 1rem 0 !important; }
+
+    /* auto columns (.col) become wrapping blocks instead of being squeezed */
+    .main-wrapper:not(:has(> section.section)) .row > .col { flex: 1 1 170px; min-width: 0; }
+
+    .main-wrapper:not(:has(> section.section)) .row > [class*="col"] { margin-bottom: .6rem; }
+    .main-wrapper:not(:has(> section.section)) .row > [class*="col"]:last-child { margin-bottom: 0; }
+
+    /* picture beside the form */
+    .main-wrapper:not(:has(> section.section)) .row > [class~="col-3"] > img,
+    .main-wrapper:not(:has(> section.section)) .row > [class~="col-4"] > img,
+    .main-wrapper:not(:has(> section.section)) .row > [class~="col-3"] > .img-profile {
+        display: block; width: 100%; max-width: 220px; margin: 0 auto 1rem;
+    }
+}
+
+/* "Name : value" pairs stay side by side (order detail, profile) */
+@media (max-width: 991.98px) {
+    .main-wrapper:not(:has(> section.section)) .card-body .row.mb-3 > [class~="col-5"] { flex: 0 0 auto !important; width: 38% !important; max-width: 38% !important; margin-bottom: 0; }
+    .main-wrapper:not(:has(> section.section)) .card-body .row.mb-3 > [class~="col-7"] { flex: 0 0 auto !important; width: 62% !important; max-width: 62% !important; margin-bottom: 0; }
+    .main-wrapper:not(:has(> section.section)) .col.row > .col-2.h5 { flex: 0 0 auto !important; width: auto !important; max-width: none !important; margin-bottom: 0; }
+    .main-wrapper:not(:has(> section.section)) .col.row > .col.h5 { flex: 1 1 0; margin-bottom: 0; }
+}
+
+/* ---------- 5. Buttons / forms on small screens ---------- */
+@media (max-width: 767.98px) {
+    .main-wrapper:not(:has(> section.section)) input[type="submit"][class*="offset-"],
+    .main-wrapper:not(:has(> section.section)) div[class*="offset-"] > .btn { display: block; width: 100%; margin-left: 0 !important; }
+    .main-wrapper:not(:has(> section.section)) .row > .col > .btn,
+    .main-wrapper:not(:has(> section.section)) .row > .col > a.btn { width: 100%; }
+    .main-wrapper:not(:has(> section.section)) textarea { min-height: 110px; }
+    .main-wrapper:not(:has(> section.section)) h3.fw-bold { margin-bottom: .75rem; }
+}
+
+/* ---------- 6. Pagination ---------- */
+.main-wrapper:not(:has(> section.section)) .pagination { flex-wrap: wrap; justify-content: center; gap: .15rem; margin-top: .5rem; }
+.main-wrapper:not(:has(> section.section)) .pagination .page-link { font-size: .8rem; padding: .3rem .6rem; }
+.main-wrapper:not(:has(> section.section)) nav[role="navigation"] svg { width: 1rem; height: 1rem; }
+.main-wrapper:not(:has(> section.section)) span.d-flex.justify-content-end { justify-content: center !important; }
+
+/* ---------- 7. Misc ---------- */
+.swal2-popup { max-width: 94vw; font-size: .9rem; }
+@media (max-height: 560px) { .sidebar-nav-wrapper .promo-box { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

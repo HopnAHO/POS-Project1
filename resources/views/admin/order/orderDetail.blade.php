@@ -1,6 +1,6 @@
 @extends('admin.layout.master2')
 @section('container2')
-    <div class="container">
+    <main class="main-wrapper">
 
         <a href="{{ route('order#List#Page') }}" class="btn btn-outline-primary">Back</a>
 
@@ -125,7 +125,7 @@
              @elseif ($order[0]->status == 2)
             <h3 class="text-center text-white bg-danger  p-2 mb-5" id="confiemd message">! Order Rejected !</h3>
         @endif
-    </div>
+    </main>
 @endsection
 
 @section('scriptSource')

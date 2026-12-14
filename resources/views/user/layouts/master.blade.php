@@ -45,7 +45,9 @@
         .pagination .page-item {
             display: inline-block !important;
         }
+
     </style>
+    <link rel="stylesheet" href="{{asset('user/css/user_responsive.css')}}">
 </head>
 
 <body>
@@ -193,7 +195,7 @@
                         <p>Email: Example@gmail.com</p>
                         <p>Phone: +0123 4567 8910</p>
                         <p>Payment Accepted</p>
-                        <img src="img/payment.png" class="img-fluid" alt="">
+                        <img src="{{ asset('user/img/payment.png') }}" class="img-fluid" alt="">
                     </div>
                 </div>
             </div>

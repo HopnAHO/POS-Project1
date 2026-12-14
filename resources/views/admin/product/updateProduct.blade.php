@@ -1,6 +1,6 @@
 @extends('admin.layout.master2');
 @section('container2')
-    <div class="container">
+    <main class="main-wrapper">
 
         <div class="card">
 
@@ -108,5 +108,5 @@
             </div>
 
         </div>
-    </div>
+    </main>
 @endsection

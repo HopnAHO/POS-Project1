@@ -1,5 +1,5 @@
-@extends('admin.layout.master')
-@section('adminMainDashboard')
+@extends('admin.layout.master2')
+@section('container2')
    <div>
         <main class="main-wrapper">
 
